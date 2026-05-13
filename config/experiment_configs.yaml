@@ -1,0 +1,68 @@
+# ============================================================================
+# Experiment Configuration
+# ============================================================================
+# This YAML file defines all experiment parameters for the Knapsack
+# DP vs GA benchmark suite. Modify these values to customize experiments.
+
+experiment:
+  name: "knapsack_dp_vs_ga_benchmark"
+  description: "Performance comparison of Dynamic Programming and Genetic Algorithm on large-scale 0/1 Knapsack instances"
+  trials: 5
+  random_seed_base: 42
+
+# ----------------------------------------------------------------------------
+# Dataset Configurations
+# ----------------------------------------------------------------------------
+datasets:
+  - name: "small"
+    n: 100
+    weight_range: [1, 100]
+    value_range: [1, 100]
+    capacity_ratio: 0.5
+
+  - name: "medium"
+    n: 1000
+    weight_range: [1, 100]
+    value_range: [1, 100]
+    capacity_ratio: 0.5
+
+  - name: "large"
+    n: 10000
+    weight_range: [1, 100]
+    value_range: [1, 100]
+    capacity_ratio: 0.5
+
+# ----------------------------------------------------------------------------
+# Dynamic Programming Solver Configuration
+# ----------------------------------------------------------------------------
+dp_solver:
+  enabled: true
+  timeout: 300                    # seconds — abort if exceeded
+  space_optimized: true           # use rolling array for large N
+  space_optimized_threshold: 5000 # N threshold for space optimization
+
+# ----------------------------------------------------------------------------
+# Genetic Algorithm Solver Configuration
+# ----------------------------------------------------------------------------
+ga_solver:
+  enabled: true
+  population_size: 200
+  max_generations: 500
+  crossover_rate: 0.85
+  mutation_rate: 0.02
+  tournament_size: 5
+  elitism_count: 2
+  selection_strategy: "tournament"      # tournament | roulette
+  crossover_strategy: "single_point"    # single_point | uniform
+  mutation_strategy: "bit_flip"         # bit_flip
+
+# ----------------------------------------------------------------------------
+# Output Configuration
+# ----------------------------------------------------------------------------
+output:
+  export_csv: true
+  export_json: true
+  export_latex: true
+  generate_plots: true
+  plot_format: "png"              # png | pdf | svg
+  plot_dpi: 300
